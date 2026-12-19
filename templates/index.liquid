@@ -34,18 +34,16 @@
 
       <div class="nexus-stats">
         <div class="nexus-stat-item">
-          <div class="nexus-stat-value">
-            {% if settings.show_customer_count and store.customerCount > 10 %}{{ store.customerCount }}+{% else %}10+{% endif %}
-          </div>
+          <div class="nexus-stat-value">{{ store.customerCount | default: 0 }}</div>
           <div class="nexus-stat-label">Loyal Customers</div>
         </div>
         <div class="nexus-stat-item">
-          <div class="nexus-stat-value">44+</div>
-          <div class="nexus-stat-label">Products Sold</div>
+          <div class="nexus-stat-value">{{ products.size }}</div>
+          <div class="nexus-stat-label">Products Available</div>
         </div>
         <div class="nexus-stat-item">
-          <div class="nexus-stat-value">4.93&#9733;</div>
-          <div class="nexus-stat-label">Rating</div>
+          <div class="nexus-stat-value">24/7</div>
+          <div class="nexus-stat-label">Instant Delivery</div>
         </div>
       </div>
     </div>
@@ -122,61 +120,6 @@
       yet.
     </p>
   {% endif %}
-</section>
-
-<!-- VERIFIED REVIEWS -->
-<section id="reviews" class="hd-container hd-section">
-  <div class="section-header-center">
-    <div class="nexus-badge"></div>
-    <h2>Reviews</h2>
-    <p>Verified Customer Feedback</p>
-  </div>
-
-  <div class="reviews-grid">
-    <div class="testimonial">
-      <div class="testimonial-main">
-        <div class="testimonial-header">
-          <span style="opacity:0.25; font-size:1.1rem;">&#10022;</span>
-          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        </div>
-        <div class="testimonial-msg">Excelente servicio, muy rapido todo muy confiable y funcionando 10/10.</div>
-      </div>
-      <div class="testimonial-footer"><span class="verified-dot">&#10003;</span> Verified purchase</div>
-    </div>
-
-    <div class="testimonial">
-      <div class="testimonial-main">
-        <div class="testimonial-header">
-          <span style="opacity:0.25; font-size:1.1rem;">&#10022;</span>
-          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        </div>
-        <div class="testimonial-msg">Instant delivery and auto-replace panel works super fast.</div>
-      </div>
-      <div class="testimonial-footer"><span class="verified-dot">&#10003;</span> Verified purchase</div>
-    </div>
-
-    <div class="testimonial">
-      <div class="testimonial-main">
-        <div class="testimonial-header">
-          <span style="opacity:0.25; font-size:1.1rem;">&#10022;</span>
-          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        </div>
-        <div class="testimonial-msg">Automatic feedback after 7 days.</div>
-      </div>
-      <div class="testimonial-footer"><span class="verified-dot">&#10003;</span> Verified purchase</div>
-    </div>
-
-    <div class="testimonial">
-      <div class="testimonial-main">
-        <div class="testimonial-header">
-          <span style="opacity:0.25; font-size:1.1rem;">&#10022;</span>
-          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        </div>
-        <div class="testimonial-msg">Automatic feedback after 7 days.</div>
-      </div>
-      <div class="testimonial-footer"><span class="verified-dot">&#10003;</span> Verified purchase</div>
-    </div>
-  </div>
 
   <div class="hd-discord-box">
     <a href="https://discord.gg/StFGJavddv" target="_blank" rel="noopener" class="hd-discord-btn">
