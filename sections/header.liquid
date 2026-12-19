@@ -12,14 +12,12 @@
     <nav class="hd-nav-center" aria-label="Main navigation">
       <a href="/" class="hd-nav-link">Home</a>
       <a href="/#products" class="hd-nav-link">Products</a>
-      <a href="/#reviews" class="hd-nav-link">Reviews</a>
       {% if store.supportEmail %}
         <a href="mailto:{{ store.supportEmail }}" class="hd-nav-link">Contact</a>
       {% endif %}
     </nav>
 
     <div class="hd-nav-right">
-      <a href="https://epixkeys.site" target="_blank" rel="noopener" class="hd-nav-btn hd-nav-btn--purple hd-nav-desktop-links">Redeem Panel</a>
       <a href="https://discord.gg/StFGJavddv" target="_blank" rel="noopener" class="hd-nav-btn hd-nav-desktop-links">Discord</a>
 
       <button type="button" data-cart-open aria-label="Cart" class="hd-nav-btn hd-nav-btn--icon relative">
@@ -41,10 +39,8 @@
 <div class="hd-mobile-menu">
   <a href="/" class="hd-nav-link">Home</a>
   <a href="/#products" class="hd-nav-link">Products</a>
-  <a href="/#reviews" class="hd-nav-link">Reviews</a>
   {% if store.supportEmail %}
     <a href="mailto:{{ store.supportEmail }}" class="hd-nav-link">Contact</a>
   {% endif %}
-  <a href="https://epixkeys.site" target="_blank" rel="noopener" class="hd-nav-link">Redeem Panel</a>
   <a href="https://discord.gg/StFGJavddv" target="_blank" rel="noopener" class="hd-nav-link">Discord</a>
 </div>
