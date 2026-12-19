@@ -1,43 +1,50 @@
-<header class="flex items-center justify-between relative z-10 pt-5 lg:pt-0">
-  <a href="/" class="flex items-center gap-2.5">
-    {% if store.logoImageUrl %}
-      {%- comment -%} Decorative: the link already carries the store name as text. {%- endcomment -%}
-      <img
-        src="{{ store.logoImageUrl | image_url: width: 64 }}"
-        alt=""
-        width="26"
-        height="26"
-        class="block size-6.5 shrink-0 rounded-full object-cover"
-      >
-    {% else %}
-      {% render 'logo-placeholder', logo_size: 'size-6.5' %}
-    {% endif %}
-    <span class="font-medium text-white">{{ store.name }}</span>
-  </a>
-  <div class="flex items-center gap-2">
-    <button
-      type="button"
-      data-cart-open
-      aria-label="Cart"
-      class="relative flex items-center justify-center size-9 rounded-xl bg-black/7.5 text-white/70 transition-colors cursor-pointer hover:bg-white/10 hover:text-white"
-    >
-      <img src="{{ 'cart.svg' | asset_url }}" alt="" width="16" height="16">
-      {%- comment -%}
-        The cart lives in the browser, so the page is rendered without it: the counter reads
-        the cart itself and keeps up as it changes. An empty cart shows no badge.
-      {%- endcomment %}
-      <nz-cart-counter hidden-when-empty class="absolute -top-1.5 -right-1.5"></nz-cart-counter>
-    </button>
-    {%- comment -%}
-      The page is cached for every visitor, so the link cannot depend on who is signed in. The
-      orders page is the account: it sends a buyer who is not signed in to sign in, and back.
-    {%- endcomment %}
-    <a
-      href="/orders"
-      aria-label="Account"
-      class="flex items-center justify-center size-9 rounded-xl bg-black/7.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-    >
-      <img src="{{ 'user.svg' | asset_url }}" alt="" width="16" height="16">
+<header class="hd-header">
+  <div class="hd-container hd-nav-inner">
+    <a class="hd-brand" href="/">
+      {% if store.logoImageUrl %}
+        <img src="{{ store.logoImageUrl | image_url: width: 64 }}" class="hd-brand-logo" alt="" width="34" height="34">
+      {% else %}
+        {% render 'logo-placeholder', logo_size: 'size-8' %}
+      {% endif %}
+      <span>{{ store.name | default: 'HIDDENDROP' }}</span>
     </a>
+
+    <nav class="hd-nav-center" aria-label="Main navigation">
+      <a href="/" class="hd-nav-link">Home</a>
+      <a href="/#products" class="hd-nav-link">Products</a>
+      <a href="/#reviews" class="hd-nav-link">Reviews</a>
+      {% if store.supportEmail %}
+        <a href="mailto:{{ store.supportEmail }}" class="hd-nav-link">Contact</a>
+      {% endif %}
+    </nav>
+
+    <div class="hd-nav-right">
+      <a href="https://epixkeys.site" target="_blank" rel="noopener" class="hd-nav-btn hd-nav-btn--purple hd-nav-desktop-links">Redeem Panel</a>
+      <a href="https://discord.gg/StFGJavddv" target="_blank" rel="noopener" class="hd-nav-btn hd-nav-desktop-links">Discord</a>
+
+      <button type="button" data-cart-open aria-label="Cart" class="hd-nav-btn hd-nav-btn--icon relative">
+        <img src="{{ 'cart.svg' | asset_url }}" alt="" width="16" height="16">
+        <nz-cart-counter hidden-when-empty class="absolute -top-1.5 -right-1.5"></nz-cart-counter>
+      </button>
+
+      <a href="/orders" aria-label="Account" class="hd-nav-btn hd-nav-btn--icon">
+        <img src="{{ 'user.svg' | asset_url }}" alt="" width="16" height="16">
+      </a>
+
+      <button type="button" class="menu-toggle" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M491.3 235.3H20.7C9.3 235.3 0 244.6 0 256s9.3 20.7 20.7 20.7h470.6c11.4 0 20.7-9.3 20.7-20.7s-9.3-20.7-20.7-20.7zm0-156.9H20.7C9.3 78.4 0 87.7 0 99.1s9.3 20.7 20.7 20.7h470.6c11.4 0 20.7-9.3 20.7-20.7s-9.3-20.7-20.7-20.7zm0 313.8H20.7C9.3 392.2 0 401.5 0 412.9s9.3 20.7 20.7 20.7h470.6c11.4 0 20.7-9.3 20.7-20.7s-9.3-20.7-20.7-20.7z"/></svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<div class="hd-mobile-menu">
+  <a href="/" class="hd-nav-link">Home</a>
+  <a href="/#products" class="hd-nav-link">Products</a>
+  <a href="/#reviews" class="hd-nav-link">Reviews</a>
+  {% if store.supportEmail %}
+    <a href="mailto:{{ store.supportEmail }}" class="hd-nav-link">Contact</a>
+  {% endif %}
+  <a href="https://epixkeys.site" target="_blank" rel="noopener" class="hd-nav-link">Redeem Panel</a>
+  <a href="https://discord.gg/StFGJavddv" target="_blank" rel="noopener" class="hd-nav-link">Discord</a>
+</div>

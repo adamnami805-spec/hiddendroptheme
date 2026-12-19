@@ -1,23 +1,8 @@
 @import "tailwindcss";
 
 @source "../**/*.liquid";
-/*
- * The starter's own Liquid, for the pages this theme inherits from it (theme.json's
- * extends): they render with this stylesheet too. The deploy action and the theme CLI
- * write it here before building; a plain `npm run build` finds none.
- */
 @source "../.novinzo/base";
 
-/*
- * Self-hosted latin and latin-ext subsets (SIL Open Font License 1.1: OFL.txt),
- * as served by Google Fonts. The theme uses upright weights 400-700 only; Inter
- * keeps its full wght + opsz variable axes so large headings keep their display
- * optical size. Browsers download a face only when the page uses a character in
- * its unicode-range, so latin-ext costs nothing on latin-only pages and is not
- * preloaded. Cyrillic, Greek and Vietnamese are not shipped and fall back to
- * the system font. The latin Inter path matches the `asset_url` output the
- * layout preloads, so the preload is reused rather than fetched twice.
- */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -64,89 +49,637 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/*
- * Design tokens: each `--color-*` generates its utilities (`--color-card` gives `bg-card`,
- * `bg-card/70`, …), so the palette changes here, darkest to lightest.
- */
 @theme {
-  --color-surface: #090909; /* the page surface the content scrolls on */
-  --color-canvas: #101010; /* the frame around that surface, and the "Powered by" notch; layouts/default.liquid repeats it as theme-color */
-  --color-panel: #111111; /* the footer's store panel */
-  --color-card: #161616; /* product cards, the product info card and the category filter */
-  --color-well: #1f1f1f; /* behind product images */
-  --color-price: #d4f264; /* prices and accents; layouts/default.liquid sets it to the `accent_color` setting, whose default in theme.json repeats this */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-surface: #000000;
+  --color-canvas: #000000;
+  --color-panel: #0e0e12;
+  --color-card: #111116;
+  --color-well: #0d0d11;
+  --color-price: #a44ef5;
+  --font-sans: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
   html {
-    background-color: var(--color-canvas);
-    color: #fff;
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
     font-family: var(--font-sans);
+  }
+  body {
+    min-height: 100vh;
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
   }
 }
 
-/*
- * Stock of the product page's variants. The page is cached without stock state;
- * the storefront script sets each variant chip's live `data-availability`, and
- * these variants style what sits inside the chip by it (`hidden sold-out:block`).
- * (`group-data-[availability=sold_out]:` can't be used — the build's candidate
- * scanner splits class names at the `=`.)
- */
 @custom-variant sold-out (&:where([data-availability="sold_out"] *));
 @custom-variant low-stock (&:where([data-availability="low_stock"] *));
 @custom-variant stock-unconfirmed (&:where([data-availability="unconfirmed"] *));
 
-/*
- * Aurora background images sitting behind all content: bg.webp pinned to the
- * top of the page surface, bg2.webp to the bottom. (Background `url(...)` can't
- * be a Tailwind utility — the build's candidate scanner chokes on the parens.)
- * `local` attachment scrolls them with the content (the surface is the scroll
- * container) rather than pinning to the viewport.
- */
-.page-bg {
-  background-image: url("/theme/assets/bg.webp"), url("/theme/assets/bg2.webp");
-  background-repeat: no-repeat;
-  background-position:
-    top center,
-    bottom center;
-  background-size: 100% auto;
-  background-attachment: local;
+/* Global Grid + Snow Canvas */
+#hd-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Notch tab: rounded bottom corners + concave top flares into the surface. */
-.notch {
-  --notch-concave: 1rem; /* ← single source of truth for concave roundness */
-  position: relative;
-  background: var(--color-canvas);
-  border-end-start-radius: 1.25rem;
-  border-end-end-radius: 1.25rem;
+.hd-global-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
 }
-.notch::before,
-.notch::after {
-  content: "";
+
+.hd-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hd-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================= NAVBAR ================= */
+.hd-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgba(5, 5, 8, 0.65);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.hd-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+  gap: 16px;
+}
+
+.hd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.hd-brand-logo {
+  height: 34px;
+  width: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.hd-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hd-nav-link {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.hd-nav-link:hover,
+.hd-nav-link.active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hd-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hd-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.hd-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+}
+
+.hd-nav-btn--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.hd-nav-btn--purple {
+  border-color: rgba(164, 78, 245, 0.65);
+  color: #d8b4fe;
+}
+
+.hd-nav-btn--purple:hover {
+  border-color: #a44ef5;
+  background: rgba(164, 78, 245, 0.18);
+  color: #ffffff;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.menu-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: #ffffff;
+}
+
+.hd-mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 20px 20px;
+  background: rgba(10, 10, 14, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 860px) {
+  .hd-nav-center,
+  .hd-nav-desktop-links {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .hd-mobile-menu.menu-open {
+    display: flex;
+  }
+}
+
+/* ================= NEXUS HERO ================= */
+.nexus-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0 3.5rem;
+}
+
+.nexus-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nexus-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  filter: blur(85px);
+}
+
+.nexus-corner {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.nexus-corner-tl { top: 2.2rem; left: 2.2rem; border-right: none; border-bottom: none; }
+.nexus-corner-tr { top: 2.2rem; right: 2.2rem; border-left: none; border-bottom: none; }
+.nexus-corner-bl { bottom: 1.5rem; left: 2.2rem; border-right: none; border-top: none; }
+.nexus-corner-br { bottom: 1.5rem; right: 2.2rem; border-left: none; border-top: none; }
+
+@media (max-width: 640px) {
+  .nexus-corner { width: 38px; height: 38px; border-width: 1.5px; }
+  .nexus-corner-tl, .nexus-corner-bl { left: 0.9rem; }
+  .nexus-corner-tr, .nexus-corner-br { right: 0.9rem; }
+}
+
+.nexus-hero-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.nexus-badge {
+  display: inline-block;
+  min-width: 34px;
+  min-height: 16px;
+  padding: 5px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 1.4rem;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 1.6rem;
+}
+
+/* Searchbar */
+.nexus-searchbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 540px;
+  margin: 0 auto 2.2rem;
+  padding: 12px 18px;
+  background: rgba(15, 15, 18, 0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nexus-searchbar:focus-within {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+.nexus-searchbar svg {
+  width: 22px;
+  height: 22px;
+  fill: #9ca3af;
+  flex-shrink: 0;
+}
+
+.nexus-searchbar input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-family: inherit;
+}
+
+.nexus-searchbar input::placeholder {
+  color: #8b8f98;
+}
+
+/* Stats */
+.nexus-stats {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.nexus-stat-item {
+  min-width: 150px;
+  text-align: center;
+  background: rgba(18, 18, 22, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 18px 26px;
+  transition: all 0.25s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.nexus-stat-item:hover {
+  background: rgba(28, 28, 34, 0.78);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.nexus-stat-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.nexus-stat-label {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* ================= SECTIONS & PRODUCTS ================= */
+.hd-section {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.section-header-center {
+  text-align: center;
+  margin-bottom: 2.6rem;
+}
+
+.section-header-center h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.section-header-center p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Product Card (Nexus Exact Style) */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+}
+
+.product-image {
+  position: relative;
+  height: 215px;
+  overflow: hidden;
+  background: #0d0d11;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.product-content {
+  padding: 20px;
+  background: rgba(14, 14, 18, 0.85);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-content .title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.product-content .pricing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.product-content .price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stock-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.stock-pill--in {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.28);
+}
+
+/* Buy Now CTA with Shine Effect */
+.product-card .cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.product-card .cta::before {
+  content: '';
   position: absolute;
   top: 0;
-  width: var(--notch-concave);
-  height: var(--notch-concave);
-  background: var(--color-canvas);
-}
-.notch::before {
-  left: calc(-1 * var(--notch-concave));
-  -webkit-mask: radial-gradient(circle at bottom left, #0000 var(--notch-concave), #000 0);
-  mask: radial-gradient(circle at bottom left, #0000 var(--notch-concave), #000 0);
-}
-.notch::after {
-  right: calc(-1 * var(--notch-concave));
-  -webkit-mask: radial-gradient(circle at bottom right, #0000 var(--notch-concave), #000 0);
-  mask: radial-gradient(circle at bottom right, #0000 var(--notch-concave), #000 0);
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transition: left 0.55s ease;
 }
 
-/*
- * Store-authored Markdown (`| markdown`: product descriptions, policies). Its tags carry no
- * classes, so they are styled here; colour and size inherit from the container.
- */
+.product-card:hover .cta::before {
+  left: 100%;
+}
+
+.product-card:hover .cta {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.product-card .cta svg {
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover .cta svg {
+  transform: translate(2px, -2px);
+}
+
+/* ================= REVIEWS (TESTIMONIALS) ================= */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.testimonial {
+  background: rgba(11, 15, 25, 0.72);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(8px);
+}
+
+.testimonial-main {
+  padding: 18px;
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 3px;
+  color: #FFD700;
+  font-size: 0.95rem;
+}
+
+.testimonial-msg {
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.testimonial-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.76rem;
+  color: #9ca3af;
+}
+
+.verified-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #000000;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+/* Discord CTA Block */
+.hd-discord-box {
+  text-align: center;
+  margin-top: 3.5rem;
+  padding: 2.5rem 1.5rem;
+  background: rgba(15, 15, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+
+.hd-discord-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hd-discord-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* Markdown content for Novinzo product/policy pages */
 .markdown-content {
   overflow-wrap: anywhere;
 }
@@ -157,45 +690,15 @@
   font-weight: 600;
   line-height: 1.3;
 }
-.markdown-content h1 {
-  font-size: 1.375em;
-}
-.markdown-content h2 {
-  font-size: 1.25em;
-}
-.markdown-content h3 {
-  font-size: 1.125em;
-}
-.markdown-content :is(strong, th) {
-  font-weight: 600;
-}
-.markdown-content a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.markdown-content ul {
-  list-style: disc;
-  padding-inline-start: 1.25em;
-}
-.markdown-content ol {
-  list-style: decimal;
-  padding-inline-start: 1.25em;
-}
-.markdown-content blockquote {
-  border-inline-start: 2px solid currentColor;
-  padding-inline-start: 0.75em;
-}
-.markdown-content :is(code, pre) {
-  font-family: var(--font-mono);
-}
-.markdown-content pre {
-  overflow-x: auto;
-}
-.markdown-content :is(th, td) {
-  padding: 0.25em 0.75em 0.25em 0;
-  text-align: start;
-}
-.markdown-content img {
-  max-width: 100%;
-  height: auto;
-}
+.markdown-content h1 { font-size: 1.375em; }
+.markdown-content h2 { font-size: 1.25em; }
+.markdown-content h3 { font-size: 1.125em; }
+.markdown-content :is(strong, th) { font-weight: 600; }
+.markdown-content a { text-decoration: underline; text-underline-offset: 2px; }
+.markdown-content ul { list-style: disc; padding-inline-start: 1.25em; }
+.markdown-content ol { list-style: decimal; padding-inline-start: 1.25em; }
+.markdown-content blockquote { border-inline-start: 2px solid currentColor; padding-inline-start: 0.75em; }
+.markdown-content :is(code, pre) { font-family: var(--font-mono); }
+.markdown-content pre { overflow-x: auto; }
+.markdown-content :is(th, td) { padding: 0.25em 0.75em 0.25em 0; text-align: start; }
+.markdown-content img { max-width: 100%; height: auto; }

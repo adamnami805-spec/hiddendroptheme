@@ -1,8 +1,12 @@
 {
-  "name": "Starter Theme",
-  "description": "A clean, minimal starter theme for Novinzo storefronts. Perfect for customization.",
-  "author": "Novinzo",
-  "tags": ["minimal", "starter", "clean"],
+  "name": "HIDDENDROP Nexus",
+  "description": "HIDDENDROP Nexus dark theme ported to Novinzo.",
+  "author": "HIDDENDROP",
+  "tags": [
+    "minimal",
+    "starter",
+    "clean"
+  ],
   "version": "1.5.7",
   "changelog": "The order page offers swaps and returns of shipped items when the store has the physical goods plugin and takes them",
   "status": "published",
@@ -12,7 +16,7 @@
       "id": "accent_color",
       "type": "color",
       "label": "Accent colour",
-      "default": "#d4f264"
+      "default": "#a44ef5"
     },
     {
       "id": "hero_heading",
@@ -26,7 +30,7 @@
       "type": "textarea",
       "label": "Text under the heading",
       "group": "Home page",
-      "default": "Browse our full catalog."
+      "default": ""
     },
     {
       "id": "show_customer_count",
